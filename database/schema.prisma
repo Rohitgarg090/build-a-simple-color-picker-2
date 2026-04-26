@@ -1,0 +1,21 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model ColorSelection {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @db.Uuid // Supabase auth.users.id
+  hexValue  String   @db.VarChar(7) // e.g., #RRGGBB
+  rgbValue  String   @db.VarChar(15) // e.g., rgb(255,255,255)
+  name      String?  @default("Untitled Color")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+  @@map("color_selections")
+}
